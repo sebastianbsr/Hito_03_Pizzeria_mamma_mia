@@ -1,41 +1,47 @@
-🍕 Pizzería Mamma Mia! — Hito 2
+# 🍕 Pizzería Mamma Mia! — Hito 3 (React + Vite)
 
-Proyecto del Hito 2 donde se continúa el avance de la maqueta inicial de la app Pizzería Mamma Mia! usando React, con componentes reutilizables.
+Proyecto de la app **Pizzería Mamma Mia!** desarrollado con **React + Vite**.
 
-✅ Requerimientos implementados
+## ✅ Requerimientos implementados
 
-Se crean vistas/componentes: RegisterPage, LoginPage
+### Hito 1
+- Componentes base: `Navbar`, `Home`, `Footer`, `Header`, `CardPizza`
+- **Navbar**
+  - Botones siempre visibles: **Home** y **Total**
+  - Render condicional según `token`:
+    - `token = true` → `Profile` y `Logout`
+    - `token = false` → `Login` y `Register`
+- **Home**
+  - Renderiza `Header` y pizzas mediante `CardPizza`
+- **CardPizza**
+  - Muestra imagen, nombre, ingredientes y precio formateado
+  - Botones “Ver más” y “Añadir” (sin funcionalidad)
+- **Footer**
+  - Texto final del sitio
 
-Se utilizan estados (useState) para manejar inputs en ambos formularios.
+### Hito 2
+- Vistas/componentes:
+  - `RegisterPage`
+  - `LoginPage`
+- Manejo de formularios con `useState`
+- Validaciones y mensajes de éxito/error
 
-Validaciones al enviar:
+### Hito 3
+- Renderización dinámica de pizzas en `Home` usando `.map()` desde `src/data/pizzas.js`
+- Ingredientes renderizados dinámicamente en `CardPizza` usando `.map()`
+- Vista `Cart` con estado para:
+  - Aumentar/disminuir cantidad (`+ / -`)
+  - Eliminar producto si la cantidad llega a 0
+  - Calcular y mostrar total del pedido
+  - Botón “Pagar” (sin funcionalidad)
 
-##### · Register
+## 🧱 Tecnologías usadas
+- React
+- Vite
+- Bootstrap (opcional)
 
-Todos los campos son obligatorios (email, password, confirm password)
+## 📦 Instalación y ejecución
 
-Password mínimo 6 caracteres
-
-Password y confirmación deben ser iguales
-
-Muestra mensaje de éxito/error al hacer submit
-
-##### · Login
-
-Todos los campos son obligatorios (email, password)
-
-Password mínimo 6 caracteres
-
-Muestra mensaje de éxito/error al hacer submit
-
-Nota: Los formularios se prueban renderizando RegisterPage o LoginPage desde App.jsx (comentando Home si es necesario).
-
-⚙️ Tecnologías usadas
-
-React
-
-Vite
-
-Bootstrap
-
-##### Proyecto desarrollado por Sebastián Riquelme / G103 - Desafío Latam
+```bash
+npm install
+npm run dev
